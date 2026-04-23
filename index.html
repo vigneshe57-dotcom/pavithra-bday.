@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Chello 💙</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  text-align: center;
+  overflow: hidden;
+
+  /* 🌈 Pleasant gradient */
+  background: linear-gradient(-45deg, #667eea, #764ba2, #89f7fe, #66a6ff);
+  background-size: 400% 400%;
+  animation: bgAnim 12s ease infinite;
+}
+
+@keyframes bgAnim {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* 💎 Glass card */
+.container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  
+  width: 85%;
+  max-width: 420px;
+  padding: 25px;
+  
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+
+  box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+}
+
+/* 🖤 Text */
+.text {
+  font-size: 18px;
+  line-height: 1.7;
+  white-space: pre-line;
+  color: #16213e;
+}
+
+/* typing cursor */
+.typing::after {
+  content: "|";
+  margin-left: 5px;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* 🌸 Falling elements */
+.fall {
+  position: absolute;
+  top: -10px;
+  font-size: 20px;
+  animation: fall linear infinite;
+  opacity: 0.8;
+}
+
+@keyframes fall {
+  to { transform: translateY(100vh); }
+}
+
+/* ❤️ Heartbeat */
+.heartbeat {
+  animation: beat 1.3s infinite;
+  color: #0f3460;
+}
+
+@keyframes beat {
+  0%,100% { transform: scale(1); }
+  25% { transform: scale(1.15); }
+  50% { transform: scale(1); }
+  75% { transform: scale(1.15); }
+}
+
+/* ✨ Soft glow */
+.glow {
+  text-shadow: 0 0 6px rgba(15,52,96,0.4),
+               0 0 12px rgba(15,52,96,0.3);
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <div id="text" class="text typing"></div>
+</div>
+
+<script>
+const pages = [
+"Hey chello… 💙\n\nDon’t skip this… just read slowly…",
+
+"I don’t know when Pavithra became this important to me…\n\nIt started with normal talks…\nSilly laughs…\nSmall moments…",
+
+"But somewhere in between…\n\nYou became my habit…\nMy comfort…\nMy person…",
+
+"You’re not just my best friend…\n\nYou’re my safe place.\nThe one I come to when everything feels messy…",
+
+"We fight…\nWe get angry…\nSometimes we don’t talk…",
+
+"But the best part?\n\nWe always come back…\nUnderstanding each other more than before…",
+
+"That’s when I realized something…\n\nWhat we have is not normal…\nIt’s rare…",
+
+"There are so many things I don’t say directly…\n\nLike how much you matter to me…\nOr how my mood depends on you sometimes…",
+
+"And how I silently thank life…\n\nFor giving me a bestie like you…",
+
+"Today is not just your birthday…\n\nIt’s the day my favorite person was born 💫",
+
+"Happy Birthday Pavithra 💙\n\nI don’t need many people in my life…\nBecause I have you…",
+
+"And that’s enough for me… always…\n\n— Vicky 🫶"
+];
+
+let index = 0;
+
+function vibrate() {
+  if (navigator.vibrate) navigator.vibrate([200,100,200]);
+}
+
+function typeText(text, callback) {
+  let i = 0;
+  const el = document.getElementById("text");
+  el.innerHTML = "";
+
+  const interval = setInterval(() => {
+    el.innerHTML += text[i];
+    i++;
+    if (i >= text.length) {
+      clearInterval(interval);
+      setTimeout(callback, 2000);
+    }
+  }, 35);
+}
+
+function nextPage() {
+  if (index < pages.length) {
+    vibrate();
+    typeText(pages[index], () => {
+      index++;
+      nextPage();
+    });
+  } else {
+    document.getElementById("text").classList.add("heartbeat","glow");
+  }
+}
+
+function createFall() {
+  const el = document.createElement("div");
+  el.classList.add("fall");
+  el.innerHTML = Math.random() > 0.5 ? "🌸" : "💙";
+  el.style.left = Math.random() * 100 + "vw";
+  el.style.animationDuration = (Math.random()*3+2)+"s";
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),5000);
+}
+
+setInterval(createFall, 250);
+
+nextPage();
+</script>
+
+</body>
+</html>
